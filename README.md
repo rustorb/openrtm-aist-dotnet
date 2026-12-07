@@ -108,19 +108,19 @@ operation table (`ServiceInterface.Of<T>`) and the consumer proxy
 ## Building
 
 Needs an installed OpenRTM-aist 2.x, librtmc (ABI 0.3 or a later 0.x) built
-against it, rustorb's .NET runtime with `Rustorb.Cdr` (after 0.8.2; until a
-release has it, a rustorb checkout in `RustorbDir`) with its
-`librustorb_ffi`, and .NET 8 or later, on Linux or macOS.
+against it, and .NET 8 or later, on Linux or macOS. The Rustorb package
+(0.9.0 or later, with `Rustorb.Cdr`) comes from NuGet.
 
 ```sh
-cargo build --release -p rustorb-ffi --manifest-path ../rustorb/Cargo.toml
 pip install -r tools/rustorb-idl.txt
-export RustorbDir=$PWD/../rustorb
-export RUSTORB_FFI_LIBRARY=$RustorbDir/target/release/librustorb_ffi.so
 export RTMC_DIR=/opt/rtmc OPENRTM_DIR=/opt/openrtm
 dotnet build OpenRTM.Aist.sln
 dotnet test tests/OpenRTM.Aist.Tests
 ```
+
+To build with an unreleased rustorb instead, set `RustorbDir` to a rustorb
+checkout and `RUSTORB_FFI_LIBRARY` to its `librustorb_ffi` (`cargo build
+--release -p rustorb-ffi`).
 
 librtmc is found through `RTMC_LIBRARY` (a path), then `$RTMC_DIR/lib`, then
 next to the assembly and where the OS loader looks; OpenRTM-aist's `libRTC2`
@@ -128,9 +128,9 @@ in `$OPENRTM_DIR/lib` is loaded first, for an install out of the loader's
 path. The package checks librtmc's ABI version in `Manager.Init`.
 `tools/gen-idl.sh` regenerates the checked-in code of the IDL files.
 
-CI (`.github/workflows/ci.yml`) builds OpenRTM-aist on omniORB, librtmc and
-rustorb's .NET runtime at pinned commits, runs the tests and an example, and
-packs the package.
+CI (`.github/workflows/ci.yml`) builds OpenRTM-aist on omniORB and librtmc at
+pinned commits, runs the tests (with the Rustorb package from NuGet) and an
+example, and packs the package.
 
 ## License
 

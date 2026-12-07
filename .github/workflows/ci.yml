@@ -15,9 +15,6 @@ env:
   # librtmc (rustorb/openrtm-aist-c), ABI 0.3, with the bound-parameter fix
   # (openrtm-aist-c#4).
   RTMC_REF: e30d89242f8266584bb3e0c607d33b4a2db88992
-  # rustorb's .NET runtime with Rustorb.Cdr and operation tables (until a
-  # released Rustorb package has them).
-  RUSTORB_REF: 1779519019972f1f5aa69bae4e4fefe3b7acd467
   DOTNET_NOLOGO: "1"
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
 
@@ -63,24 +60,6 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-
-      - uses: actions/checkout@v4
-        with:
-          repository: rustorb/rustorb
-          ref: ${{ env.RUSTORB_REF }}
-          path: deps/rustorb
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: deps/rustorb
-
-      - name: Build librustorb_ffi
-        run: |
-          cargo build --release --locked -p rustorb-ffi --manifest-path deps/rustorb/Cargo.toml
-          echo "RUSTORB_FFI_LIBRARY=$PWD/deps/rustorb/target/release/librustorb_ffi.so" >> "$GITHUB_ENV"
-          echo "RustorbDir=$PWD/deps/rustorb" >> "$GITHUB_ENV"
 
       - name: Install rustorb-idl
         run: pip install -r tools/rustorb-idl.txt
