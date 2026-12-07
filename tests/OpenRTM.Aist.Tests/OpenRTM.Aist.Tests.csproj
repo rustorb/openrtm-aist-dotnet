@@ -1,0 +1,50 @@
+<!--
+  The tests: components in one process with one OpenRTM-aist manager
+  (TestManager), and the manager's own life in ManagerProgram processes.
+
+    RustorbDir=... OPENRTM_DIR=... RTMC_DIR=... RUSTORB_FFI_LIBRARY=... dotnet test tests/OpenRTM.Aist.Tests
+
+  The build runs rustorb-idl -bcsharp -Wboperations (RUSTORB_IDL, default
+  rustorb-idl; tools/rustorb-idl.txt) on idl/RtmcDotnetTest.idl.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>annotations</Nullable>
+    <RustorbIdl Condition="'$(RustorbIdl)' == ''">$(RUSTORB_IDL)</RustorbIdl>
+    <RustorbIdl Condition="'$(RustorbIdl)' == ''">rustorb-idl</RustorbIdl>
+    <IdlOut>$(BaseIntermediateOutputPath)idl/</IdlOut>
+    <ExamplesDir>$(MSBuildThisFileDirectory)../../examples/</ExamplesDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/OpenRTM.Aist/OpenRTM.Aist.csproj" />
+    <ProjectReference Include="../ManagerProgram/ManagerProgram.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- The examples' components (not their Program.cs), connected in this process. -->
+  <ItemGroup>
+    <Compile Include="$(ExamplesDir)**/*.cs" Exclude="$(ExamplesDir)**/Program.cs;$(ExamplesDir)**/obj/**;$(ExamplesDir)**/bin/**" LinkBase="examples" />
+  </ItemGroup>
+
+  <!-- The code of the test IDL. -->
+  <Target Name="GenerateIdl" BeforeTargets="CoreCompile" Inputs="idl/RtmcDotnetTest.idl" Outputs="$(IdlOut)RtmcDotnetTest.cs">
+    <MakeDir Directories="$(IdlOut)" />
+    <Exec Command="&quot;$(RustorbIdl)&quot; -bcsharp -Wboperations -C &quot;$(IdlOut)&quot; idl/RtmcDotnetTest.idl" />
+  </Target>
+  <Target Name="AddIdl" BeforeTargets="CoreCompile" AfterTargets="GenerateIdl">
+    <ItemGroup>
+      <Compile Include="$(IdlOut)RtmcDotnetTest.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

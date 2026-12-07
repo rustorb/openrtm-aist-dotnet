@@ -1,0 +1,17 @@
+<!--
+  Shared by every project of the repository.
+
+  RustorbDir: a rustorb checkout whose dotnet/src/Rustorb.Corba is built
+  with the package (until a released Rustorb package has Rustorb.Cdr and
+  operation tables, which came after 0.8.2). Unset, the Rustorb package
+  from NuGet is used.
+-->
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RustorbDir Condition="'$(RustorbDir)' == ''">$(RUSTORB_DIR)</RustorbDir>
+  </PropertyGroup>
+</Project>

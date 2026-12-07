@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>OpenRTM.Aist</AssemblyName>
+    <RootNamespace>OpenRTM</RootNamespace>
+    <PackageId>OpenRTM.Aist</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>rustorb contributors</Authors>
+    <Description>OpenRTM-aist for .NET: RT components in C# on OpenRTM-aist (C++) through librtmc, its ORB-independent C API.</Description>
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/rustorb/openrtm-aist-dotnet</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The generated RTC data types use IDL names, by the mapping's design. -->
+    <NoWarn>$(NoWarn);CS1591;CS8981</NoWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(RustorbDir)' != ''">
+    <ProjectReference Include="$(RustorbDir)/dotnet/src/Rustorb.Corba/Rustorb.Corba.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RustorbDir)' == ''">
+    <PackageReference Include="Rustorb" Version="(0.8.2,)" />
+  </ItemGroup>
+
+  <!-- The release workflow may put librtmc into runtimes/<rid>/native. -->
+  <ItemGroup>
+    <None Include="runtimes/**" Pack="true" PackagePath="runtimes" />
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

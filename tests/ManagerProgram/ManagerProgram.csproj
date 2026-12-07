@@ -1,0 +1,10 @@
+<!-- A program that runs its manager until it is told to stop (ManagerTests). -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/OpenRTM.Aist/OpenRTM.Aist.csproj" />
+  </ItemGroup>
+</Project>

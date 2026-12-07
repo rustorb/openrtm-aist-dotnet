@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Example.props" />
+  <ItemGroup>
+    <!-- rustorb-idl -bcsharp -Wboperations MyService.idl -->
+    <Compile Include="../MyService.cs" />
+  </ItemGroup>
+</Project>

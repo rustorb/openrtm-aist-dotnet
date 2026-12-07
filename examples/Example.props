@@ -1,0 +1,10 @@
+<!-- What the example programs share (imported by each .csproj). -->
+<Project>
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/OpenRTM.Aist/OpenRTM.Aist.csproj" />
+  </ItemGroup>
+</Project>
