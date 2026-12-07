@@ -38,12 +38,14 @@ namespace Examples
 
         public override ReturnCode OnInitialize()
         {
-            Add<RTC.TimedOctet, byte>("Octet", () => (byte)random.Next(256), (t, v) => new RTC.TimedOctet(t, v));
+            // Octets are letters (A-Z), as in OpenRTM-aist-Python's SeqOut:
+            // its SeqIn decodes an octet sequence as UTF-8.
+            Add<RTC.TimedOctet, byte>("Octet", () => (byte)random.Next('A', 'Z' + 1), (t, v) => new RTC.TimedOctet(t, v));
             Add<RTC.TimedShort, short>("Short", () => (short)random.Next(short.MinValue, short.MaxValue + 1), (t, v) => new RTC.TimedShort(t, v));
             Add<RTC.TimedLong, int>("Long", () => random.Next(int.MinValue, int.MaxValue), (t, v) => new RTC.TimedLong(t, v));
             Add<RTC.TimedFloat, float>("Float", () => (float)(random.NextDouble() * 1000), (t, v) => new RTC.TimedFloat(t, v));
             Add<RTC.TimedDouble, double>("Double", () => random.NextDouble() * 1000, (t, v) => new RTC.TimedDouble(t, v));
-            AddSeq<RTC.TimedOctetSeq, byte>("OctetSeq", () => (byte)random.Next(256), (t, v) => new RTC.TimedOctetSeq(t, v));
+            AddSeq<RTC.TimedOctetSeq, byte>("OctetSeq", () => (byte)random.Next('A', 'Z' + 1), (t, v) => new RTC.TimedOctetSeq(t, v));
             AddSeq<RTC.TimedShortSeq, short>("ShortSeq", () => (short)random.Next(short.MinValue, short.MaxValue + 1), (t, v) => new RTC.TimedShortSeq(t, v));
             AddSeq<RTC.TimedLongSeq, int>("LongSeq", () => random.Next(int.MinValue, int.MaxValue), (t, v) => new RTC.TimedLongSeq(t, v));
             AddSeq<RTC.TimedFloatSeq, float>("FloatSeq", () => (float)(random.NextDouble() * 1000), (t, v) => new RTC.TimedFloatSeq(t, v));
