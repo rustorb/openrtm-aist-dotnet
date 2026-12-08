@@ -10,6 +10,8 @@
     <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/rustorb/openrtm-aist-dotnet</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/rustorb/openrtm-aist-dotnet</RepositoryUrl>
+    <PackageTags>OpenRTM;RTM;robotics;CORBA</PackageTags>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- The generated RTC data types use IDL names, by the mapping's design. -->
@@ -28,6 +30,9 @@
   <ItemGroup>
     <None Include="runtimes/**" Pack="true" PackagePath="runtimes" />
     <None Include="../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../NOTICE" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE-MIT" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE-APACHE" Pack="true" PackagePath="" />
   </ItemGroup>
 
 </Project>

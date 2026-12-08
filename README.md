@@ -135,4 +135,5 @@ example, and packs the package.
 ## License
 
 MIT OR Apache-2.0 ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)).
-The code in `src/OpenRTM.Aist/Idl` is generated from OpenRTM-aist's IDL files.
+The code in `src/OpenRTM.Aist/Idl` is generated from OpenRTM-aist's IDL files
+(AIST); see [NOTICE](NOTICE).
