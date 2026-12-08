@@ -21,7 +21,7 @@
     <ProjectReference Include="$(RustorbDir)/dotnet/src/Rustorb.Corba/Rustorb.Corba.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(RustorbDir)' == ''">
-    <PackageReference Include="Rustorb" Version="(0.8.2,)" />
+    <PackageReference Include="Rustorb" Version="[0.9.0,1.0)" />
   </ItemGroup>
 
   <!-- The release workflow may put librtmc into runtimes/<rid>/native. -->

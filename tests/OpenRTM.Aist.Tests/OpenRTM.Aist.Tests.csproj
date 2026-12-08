@@ -2,7 +2,7 @@
   The tests: components in one process with one OpenRTM-aist manager
   (TestManager), and the manager's own life in ManagerProgram processes.
 
-    RustorbDir=... OPENRTM_DIR=... RTMC_DIR=... RUSTORB_FFI_LIBRARY=... dotnet test tests/OpenRTM.Aist.Tests
+    OPENRTM_DIR=... RTMC_DIR=... dotnet test tests/OpenRTM.Aist.Tests
 
   The build runs rustorb-idl -bcsharp -Wboperations (RUSTORB_IDL, default
   rustorb-idl; tools/rustorb-idl.txt) on idl/RtmcDotnetTest.idl.

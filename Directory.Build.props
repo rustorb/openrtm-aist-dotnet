@@ -2,9 +2,9 @@
   Shared by every project of the repository.
 
   RustorbDir: a rustorb checkout whose dotnet/src/Rustorb.Corba is built
-  with the package (until a released Rustorb package has Rustorb.Cdr and
-  operation tables, which came after 0.8.2). Unset, the Rustorb package
-  from NuGet is used.
+  with the package, to try an unreleased rustorb. Unset, the Rustorb
+  package (0.9.0 or later, with Rustorb.Cdr and operation tables) from
+  NuGet is used.
 -->
 <Project>
   <PropertyGroup>
