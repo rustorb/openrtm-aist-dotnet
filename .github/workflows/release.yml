@@ -1,0 +1,72 @@
+name: Release
+
+# Publish a GitHub Release with tag vX.Y.Z (from main): the package is
+# packed, checked against the tag and pushed to nuget.org by trusted
+# publishing (OpenID Connect; NuGet/login exchanges the job's token for a
+# short-lived API key of the nuget.org user in the NUGET_USER secret).
+# Set up once before the first release: RELEASING.md.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Pack
+        run: dotnet pack -c Release src/OpenRTM.Aist -o dist
+      - name: Check the version against the tag
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          ls dist/OpenRTM.Aist."${TAG#v}".nupkg || {
+            echo "::error::tag $TAG, but the package is $(ls dist)"
+            exit 1
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget
+          path: dist/*.nupkg
+
+  nuget-org:
+    if: github.event_name == 'release'
+    needs: pack
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget
+          path: dist
+      - name: Log in to nuget.org (trusted publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: Push the package to nuget.org
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push dist/*.nupkg --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Attach the package to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/*.nupkg --repo "$GITHUB_REPOSITORY" --clobber
